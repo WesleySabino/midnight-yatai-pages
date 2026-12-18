@@ -1,0 +1,67 @@
+name: Publish Midnight Yatai
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 03-midnight-yatai
+    steps:
+      - name: Check out Midnight Yatai and the project license
+        id: source
+        uses: actions/checkout@v7
+        with:
+          repository: WesleySabino/japanese-games
+          ref: main
+          sparse-checkout: 03-midnight-yatai
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: '11.25.0'
+          package_json_file: 03-midnight-yatai/package.json
+          run_install: false
+          cache: true
+          cache_dependency_path: 03-midnight-yatai/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm standalone
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:browser --standalone
+      - name: Record the tested game revision
+        run: echo "Game source [${{ steps.source.outputs.commit }}](https://github.com/WesleySabino/japanese-games/commit/${{ steps.source.outputs.commit }})" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: 03-midnight-yatai/dist
+  deploy:
+    name: Deploy tested game
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
