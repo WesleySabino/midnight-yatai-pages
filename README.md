@@ -1,6 +1,6 @@
 # Midnight Yatai on GitHub Pages
 
-[Play Midnight Yatai](https://midnight-yatai.nihongogrove.top/) · [Game source and controls](https://github.com/WesleySabino/japanese-games/tree/main/03-midnight-yatai) · [Asset credits](https://github.com/WesleySabino/japanese-games/blob/main/THIRD_PARTY_NOTICES.md)
+[Play Midnight Yatai](https://midnight-yatai.nihongogrove.top/) · [How to play](https://midnight-yatai.nihongogrove.top/about.html) · [Game source and controls](https://github.com/WesleySabino/japanese-games/tree/main/03-midnight-yatai) · [Asset credits](https://github.com/WesleySabino/japanese-games/blob/main/THIRD_PARTY_NOTICES.md)
 
 This repository publishes Midnight Yatai independently of Kana Rain and Kotoba Bloom. The game and all contributions live in [Japanese Games](https://github.com/WesleySabino/japanese-games).
 
